@@ -1,0 +1,28 @@
+{
+  "title": "Beyond Energy",
+  "order": 2,
+  "summary": "A web project that brings together luxury, elegance, and sophistication.",
+  "category": "Branding",
+  "role": "Development",
+  "year": "2023",
+  "accent": "#d6f0ff",
+  "liveUrl": "https://example.com",
+  "thumbnail": "../../assets/work/thumb-2.webp",
+  "mainImage": "../../assets/work/main.webp",
+  "overview": "This project was an exciting opportunity to collaborate with a magazine client on a compelling and visually stunning digital presence. The primary goal was to develop a modern, user-friendly, and responsive website that effectively showcases their content and makes every story easy to discover.",
+  "problem": "This project was an exciting opportunity to collaborate with a magazine client on a compelling and visually stunning digital presence. The primary goal was to develop a modern, user-friendly, and responsive website that effectively showcases their content and makes every story easy to discover.",
+  "solution": "This project was an exciting opportunity to collaborate with a magazine client on a compelling and visually stunning digital presence. The primary goal was to develop a modern, user-friendly, and responsive website that effectively showcases their content and makes every story easy to discover.",
+  "dividerImages": [
+    "../../assets/work/divider-1.webp",
+    "../../assets/work/divider-2.webp"
+  ],
+  "problemImages": [
+    "../../assets/work/problem-1.webp",
+    "../../assets/work/problem-2.webp"
+  ],
+  "solutionImages": [
+    "../../assets/work/solution-1.webp",
+    "../../assets/work/solution-2.webp",
+    "../../assets/work/solution-3.webp"
+  ]
+}

@@ -1,0 +1,21 @@
+<div class="page-scroll-indicator-container" aria-hidden="true">
+  <div class="scroll-text">Scroll</div>
+  <div class="page-scroll-indicator-wrapper">
+    <div class="page-scroll-dot"></div>
+    <div class="page-scroll-line"></div>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // "Page Scroll Indication" — the dot travels 55px down the track as the page scrolls.
+  gsap.to('.page-scroll-dot', {
+    y: 55,
+    ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
+  });
+</script>

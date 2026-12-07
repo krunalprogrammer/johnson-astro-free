@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import SocialLinks from './SocialLinks.astro';
+import FooterMeta from './FooterMeta.astro';
+import heroImage from '../assets/images/Hero-Image.webp';
+---
+
+<section class="contact-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="contact-container">
+      <div class="contact-form-wrapper w-form">
+        <!--
+          This form has no backend. Point `action` at your form service
+          (Formspree, Netlify Forms, Basin, your own endpoint…) and set method="post".
+        -->
+        <form name="contact" method="post" action="#" class="contact-form" data-contact-form>
+          <div class="contact-heading-wrapper">
+            <Image src={heroImage} alt="" class="contact-image" width={360} loading="eager" />
+            <h1 class="display">Say Hello.</h1>
+            <p class="paragraph">Just drop a line, I’ll figure out the best option for you</p>
+          </div>
+          <div class="contact-fields-wrapper">
+            <label class="visually-hidden" for="name">Name</label>
+            <input class="input-field w-input" maxlength="256" name="name" placeholder="Name" type="text" id="name" autocomplete="name" required />
+            <label class="visually-hidden" for="email">Email</label>
+            <input class="input-field w-input" maxlength="256" name="email" placeholder="Email" type="email" id="email" autocomplete="email" required />
+            <label class="visually-hidden" for="message">Message</label>
+            <textarea id="message" name="message" maxlength="5000" placeholder="Message" class="input-field with-min-height w-input"></textarea>
+            <input type="submit" class="submit-button w-button" value="Submit" />
+          </div>
+        </form>
+        <div class="w-form-done" role="status" hidden>
+          <div>Thank you! Your submission has been received!</div>
+        </div>
+      </div>
+      <div class="contact-footer">
+        <div class="contact-footer-title">
+          <h2 class="h4">Connect with me</h2>
+        </div>
+        <SocialLinks />
+        <FooterMeta />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Demo behaviour only: show the success message instead of submitting.
+  // Remove this once the form's action points at a real endpoint.
+  const form = document.querySelector('[data-contact-form]');
+  form?.addEventListener('submit', (event) => {
+    if (form.getAttribute('action') !== '#') return;
+    event.preventDefault();
+    form.style.display = 'none';
+    const done = form.parentElement.querySelector('.w-form-done');
+    done.hidden = false;
+    done.style.display = 'block';
+  });
+</script>

@@ -1,0 +1,67 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Lightbox from './Lightbox.astro';
+
+const { project } = Astro.props;
+const { title, problem, solution, dividerImages, problemImages, solutionImages } = project.data;
+const contentSizes = '(max-width: 479px) 100vw, (max-width: 767px) 88vw, 94vw';
+const fullSize = await Promise.all(solutionImages.map((src) => getImage({ src, width: 2000 })));
+---
+
+<div class="divider-image-wrapper">
+  <Image src={dividerImages[0]} alt="" class="divider-image" widths={[800, 1600, 2600, 3840]} sizes="100vw" />
+</div>
+<section class="problem-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="problem-container">
+      <div class="problem-wrapper">
+        <h2 class="h5">Problem</h2>
+        <div class="problem-para-wrappper">
+          <p class="paragraph">{problem}</p>
+        </div>
+      </div>
+      {
+        problemImages.map((image) => (
+          <div class="problem-image-wrapper">
+            <Image src={image} alt="" class="problem-image" widths={[500, 1080, 2000]} sizes={contentSizes} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<div class="divider-image-wrapper">
+  <Image src={dividerImages[1]} alt="" class="divider-image" widths={[800, 1600, 2600, 3840]} sizes="100vw" />
+</div>
+<section class="solution-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="solution-container">
+      <div class="solution-wrapper">
+        <h2 class="h5">Solution</h2>
+        <div class="solution-para-wrappper">
+          <p class="paragraph">{solution}</p>
+        </div>
+      </div>
+      <div class="solution-images-colletion-list-wrapper">
+        <div role="list" class="solution-images-colletion-list">
+          {
+            solutionImages.map((image, index) => (
+              <div role="listitem" class="solution-images-colletion-item">
+                <a
+                  href={fullSize[index].src}
+                  class="solution-light-box w-inline-block"
+                  data-lightbox-item
+                  aria-label={`Open ${title} solution image ${index + 1} of ${solutionImages.length}`}
+                >
+                  <Image src={image} alt="" class="solution-image" widths={[500, 1080, 2000]} sizes={contentSizes} />
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>
+<Lightbox />

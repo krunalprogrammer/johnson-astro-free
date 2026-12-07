@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import SocialLinks from './SocialLinks.astro';
+import FooterMeta from './FooterMeta.astro';
+import avatar from '../assets/images/Hero-Image.webp';
+---
+
+<footer class="footer-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="footer-container">
+      <div class="user-image-wrapper">
+        <Image src={avatar} alt="" class="user-image" width={330} />
+      </div>
+      <h2 class="say-hello-h2">Say Hello.</h2>
+      <SocialLinks />
+      <FooterMeta />
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+const { prev, next } = Astro.props;
+---
+
+<nav class="project-nav-links-wrapper" aria-label="More projects">
+  <div class="previous-link-wrapper" data-project-nav="left">
+    <a href={`/project/${prev.id}/`} class="previous-link" aria-label={`Previous project: ${prev.data.title}`}>Prev</a>
+  </div>
+  <div class="dividers-wrapper" aria-hidden="true">
+    <div class="left-link-divider"></div>
+    <div class="link-divider"></div>
+    <div class="right-link-divider"></div>
+  </div>
+  <div class="next-link-wrapper" data-project-nav="right">
+    <a href={`/project/${next.id}/`} class="next-link" aria-label={`Next project: ${next.data.title}`}>Next</a>
+  </div>
+</nav>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Prev/Next Link Hover" — the matching divider line draws out to 60px (not on phones).
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 480px)', () => {
+    document.querySelectorAll('[data-project-nav]').forEach((wrapper) => {
+      const line = document.querySelector(`.${wrapper.dataset.projectNav}-link-divider`);
+      const grow = () => gsap.to(line, { width: 60, duration: 0.3, ease: 'power1.inOut' });
+      const shrink = () => gsap.to(line, { width: 0, duration: 0.3, ease: 'power1.inOut' });
+      wrapper.addEventListener('mouseenter', grow);
+      wrapper.addEventListener('mouseleave', shrink);
+      wrapper.addEventListener('focusin', grow);
+      wrapper.addEventListener('focusout', shrink);
+    });
+  });
+</script>

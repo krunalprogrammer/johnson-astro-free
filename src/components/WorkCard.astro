@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const href = `/project/${project.id}/`;
+const { title, summary, category, thumbnail } = project.data;
+---
+
+<div role="listitem" class="work-block-wrapper">
+  <div class="work-block" data-work-block>
+    <a href={href} class="work-block-link-wrapper w-inline-block" tabindex="-1" aria-hidden="true">
+      <div class="work-block-image-wrapper">
+        <Image src={thumbnail} alt="" class="work-block-image" widths={[640, 1250]} sizes="(max-width: 767px) 100vw, 625px" />
+      </div>
+    </a>
+    <a href={href} class="work-block-text-wrapper w-inline-block">
+      <Heading class="thumbnail-title">{title}</Heading>
+      <div class="work-block-para-wrapper">
+        <p class="paragraph-small">{summary}</p>
+        <div class="thumbnail-link">
+          <div class="link-line"></div>
+          <div>Discover</div>
+        </div>
+      </div>
+      <div class="work-type-wrapper">
+        <div class="thumbnail-category">{category}</div>
+      </div>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import ArrowLink from './ArrowLink.astro';
+import heroImage from '../assets/images/Hero-Image.webp';
+import { site } from '../data/site.js';
+---
+
+<section class="hero-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="hero-container">
+      <div class="h4">Hello, I’m {site.author}</div>
+      <h1 class="hero-heading-wrapper">
+        <span class="display">Creative</span>
+        <Image src={heroImage} alt="" class="hero-image" width={332} loading="eager" />
+        <span class="display">— Designer</span>
+      </h1>
+      <div class="hero-text-wrapper">
+        <div class="hero-loop-animation-wrapper" aria-hidden="true">
+          <img src="/images/Arrow.svg" alt="" class="arrow-image" width="22" height="43" />
+          <img src="/images/Looped-Text.svg" alt="" class="looped-text" width="160" height="161" />
+        </div>
+        <div class="hero-text">
+          <p class="paragraph-big">A creative designer with a passion for crafting visual experiences and creative websites.</p>
+          <ArrowLink href="/about" label="Read More" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* The two headline halves are now spans inside one <h1>. */
+  .hero-heading-wrapper {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Hero Looped Text" — the circular badge text spins once every 10s, forever.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.to('.looped-text', { rotation: 360, duration: 10, ease: 'none', repeat: -1 });
+  }
+</script>

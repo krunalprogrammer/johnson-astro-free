@@ -1,0 +1,53 @@
+---
+import { skills } from '../data/about.js';
+---
+
+<div class="i-can-help-wrapper">
+  <h2 class="h3">I can help you with..</h2>
+  <div class="i-can-help-rows-wrapper" data-marquee>
+    <div class="help-gradient"></div>
+    <div class="help-gradient left"></div>
+    {
+      skills.map((row, index) => (
+        <div class:list={['i-can-help-row', index === 0 ? '_1' : '_2']} data-direction={index === 0 ? '-1' : '1'}>
+          {[0, 1].map((copy) => (
+            <ul class="i-can-help-blocks-wrapper" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {row.map((skill) => (
+                <li class="i-can-help-block">
+                  <div class="h6">{skill}</div>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  ul.i-can-help-blocks-wrapper {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Loop Animation 2" — row 1 drifts left, row 2 drifts right, 20s per cycle.
+  // Each row holds two identical groups; moving exactly one group width loops seamlessly.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[data-marquee] .i-can-help-row').forEach((row) => {
+      const group = row.firstElementChild;
+      const direction = Number(row.dataset.direction);
+      const distance = () => group.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || '0');
+      gsap.fromTo(
+        row,
+        { x: 0 },
+        { x: () => direction * distance(), duration: 20, ease: 'none', repeat: -1 }
+      );
+    });
+  }
+</script>

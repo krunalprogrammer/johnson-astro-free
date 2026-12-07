@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import AboutTable from './AboutTable.astro';
+import SkillMarquee from './SkillMarquee.astro';
+import aboutImage from '../assets/images/About-Me-Image.webp';
+import { site } from '../data/site.js';
+import { experience, certifications } from '../data/about.js';
+---
+
+<section class="about-me-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="about-me-container">
+      <div class="aboout-me-row">
+        <div class="about-me-left-flex">
+          <div class="about-me-image-wrapper">
+            <Image
+              src={aboutImage}
+              alt={`Portrait of ${site.author}`}
+              class="about-me-image"
+              widths={[500, 800, 1054]}
+              sizes="(max-width: 479px) 100vw, (max-width: 767px) 88vw, (max-width: 991px) 70vw, 44vw"
+            />
+          </div>
+        </div>
+        <div class="about-me-text-blocks-wrapper">
+          <div class="about-me-text-block">
+            <h2 class="h3">About me</h2>
+            <p class="paragraph">
+              I am {site.author}, a creative designer with a passion for crafting captivating visual experiences. With a keen eye
+              for detail and a deep understanding of design principles, I strive to bring ideas to life through innovative and
+              compelling solutions.
+            </p>
+          </div>
+          <div class="about-me-text-block">
+            <h3 class="h3">Experience</h3>
+            <AboutTable rows={experience.map((r) => ({ period: r.period, label: r.role, link: r.company, href: r.href }))} />
+          </div>
+          <div class="about-me-text-block">
+            <h3 class="h3">Certifications</h3>
+            <AboutTable
+              linkClass="certification-link"
+              rows={certifications.map((r) => ({ period: r.period, label: r.title, link: r.issuer, href: r.href }))}
+            />
+          </div>
+        </div>
+      </div>
+      <SkillMarquee />
+    </div>
+  </div>
+</section>

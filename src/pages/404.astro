@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+---
+
+<BaseLayout title="Page not found" footer={false}>
+  <div class="utility-page-wrap">
+    <div class="utility-page-content">
+      <div class="display">404</div>
+      <h1 class="h3">Page Not Found</h1>
+      <p class="paragraph">The page you are looking for doesn’t exist or has been moved.</p>
+      <ArrowLink href="/" label="Back home" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .utility-page-content {
+    width: min(560px, 100%);
+    padding: 0 20px;
+    align-items: center;
+    gap: 20px;
+  }
+</style>

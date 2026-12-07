@@ -1,0 +1,63 @@
+---
+import '../styles/normalize.css';
+import '../styles/base-framework.css';
+import '../styles/global.css';
+import '../styles/overrides.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ScrollIndicator from '../components/ScrollIndicator.astro';
+import MailButton from '../components/MailButton.astro';
+import heroImage from '../assets/images/About-Me-Image.webp';
+import { getImage } from 'astro:assets';
+import { site } from '../data/site.js';
+
+const {
+  title,
+  description = site.description,
+  image,
+  footer = true,
+  chrome = true,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
+const ogSource = await getImage({ src: image ?? heroImage, width: 1200, format: 'jpg' });
+const ogImage = new URL(ogSource.src, Astro.site ?? Astro.url).href;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/GeneralSans-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    {chrome && <Navbar />}
+    <main>
+      <slot />
+    </main>
+    {chrome && footer && <Footer />}
+    {chrome && <ScrollIndicator />}
+    {chrome && <MailButton />}
+  </body>
+</html>

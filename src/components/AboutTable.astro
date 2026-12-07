@@ -1,0 +1,29 @@
+---
+const { rows, linkClass = 'column-link' } = Astro.props;
+---
+
+<div class="about-table">
+  {
+    rows.map((row) => (
+      <>
+        <div class="about-table-row">
+          <div class="about-column">
+            <div class="paragraph-mini _600-semibold">{row.period}</div>
+          </div>
+          <div class="about-column">
+            <div class="paragraph-mini _600-semibold">{row.label}</div>
+          </div>
+          <a href={row.href} class:list={['about-column', linkClass, 'w-inline-block']} target="_blank" rel="noopener">
+            <div class="paragraph-mini _600-semibold">{row.link}</div>
+            <div class="about-link-embed w-embed" aria-hidden="true">
+              <svg width="9" height="11" viewBox="0 0 9 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.50259 3.34025L1.05882 10.5L0 9.32354L6.44378 2.16378H0.764291V0.5H9V9.65081H7.50259V3.34025Z" fill="currentColor" />
+              </svg>
+            </div>
+          </a>
+        </div>
+        <div class="divider" />
+      </>
+    ))
+  }
+</div>

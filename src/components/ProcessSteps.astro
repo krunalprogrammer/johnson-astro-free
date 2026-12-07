@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { steps } from '../data/about.js';
+
+const images = import.meta.glob('../assets/images/*.{png,webp}', { eager: true, import: 'default' });
+---
+
+<section class="process-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="process-container">
+      <div class="process-heading-wrapper">
+        <div class="h6">Anyway, why work with me?</div>
+        <h2 class="h2">My Process</h2>
+      </div>
+      <div class="step-cards-container" data-step-cards>
+        {
+          steps.map((step, index) => (
+            <div class:list={['step-card', `_${index + 1}`]}>
+              <div class="step-text-wrapper">
+                <div class="step">STEP {index + 1}</div>
+                <div class="step-heading">
+                  <h3 class="h3">{step.title}</h3>
+                </div>
+                <p class="paragraph-small">{step.text}</p>
+              </div>
+              <div class="step-card-image-wrapper">
+                <Image
+                  src={images[`../assets/images/${step.image}`]}
+                  alt=""
+                  class="step-card-image"
+                  widths={[310, 500, 624]}
+                  sizes="(max-width: 479px) 100vw, (max-width: 767px) 66vw, (max-width: 991px) 31vw, 310px"
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // "Process Card Animation" — the cards are CSS-sticky; as each new card slides
+  // over the stack, the ones beneath shrink (1 → 0.9 → 0.8 → 0.7) and lift (0 → -30%).
+  // Keyframes at 15/30/45/60% of the container's scroll-through, as in the original.
+  document.querySelectorAll('[data-step-cards]').forEach((container) => {
+    const [one, two, three] = container.querySelectorAll('.step-card');
+    gsap
+      .timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: container, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
+      })
+      .fromTo(one, { scale: 1, yPercent: 0 }, { scale: 0.9, yPercent: -10, duration: 15 }, 15)
+      .to(one, { scale: 0.8, yPercent: -20, duration: 15 }, 30)
+      .to(one, { scale: 0.7, yPercent: -30, duration: 15 }, 45)
+      .fromTo(two, { scale: 1, yPercent: 0 }, { scale: 0.9, yPercent: -10, duration: 15 }, 30)
+      .to(two, { scale: 0.8, yPercent: -20, duration: 15 }, 45)
+      .fromTo(three, { scale: 1, yPercent: 0 }, { scale: 0.9, yPercent: -10, duration: 15 }, 45)
+      .to({}, { duration: 40 }, 60);
+  });
+</script>

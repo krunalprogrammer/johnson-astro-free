@@ -1,0 +1,29 @@
+---
+const { href, label } = Astro.props;
+---
+
+<a href={href} class="link w-inline-block" data-arrow-link>
+  <span class="button">{label}</span>
+  <span class="link-arrow-wrapper">
+    <img src="/images/Link-arrow.svg" alt="" class="link-arrow" width="7" height="8" />
+  </span>
+</a>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Link Hover In" — the arrow shoots out top-right, re-enters from bottom-left.
+  document.querySelectorAll('[data-arrow-link]').forEach((link) => {
+    const arrow = link.querySelector('.link-arrow');
+    const play = () => {
+      if (gsap.isTweening(arrow)) return;
+      gsap
+        .timeline({ defaults: { ease: 'power1.inOut' } })
+        .to(arrow, { x: 15, y: -15, duration: 0.15 })
+        .set(arrow, { x: -15, y: 15 })
+        .to(arrow, { x: 0, y: 0, duration: 0.15 });
+    };
+    link.addEventListener('mouseenter', play);
+    link.addEventListener('focus', play);
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site.js';
+---
+
+<a href={`mailto:${site.email}`} class="mail-link-wrapper w-inline-block" aria-label={`Email ${site.email}`}>
+  <img src="/images/Mail-icon.png" alt="" class="mail-icon" width="20" height="18" />
+  <img src="/images/about-link-arrow.svg" alt="" class="mail-link-arrow-icon" width="9" height="11" />
+</a>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Mail Link Hover" — envelope slides up and out while the arrow slides in from below.
+  document.querySelectorAll('.mail-link-wrapper').forEach((link) => {
+    const icon = link.querySelector('.mail-icon');
+    const arrow = link.querySelector('.mail-link-arrow-icon');
+    gsap.set(arrow, { y: 100 });
+    const hover = gsap
+      .timeline({ paused: true, defaults: { duration: 0.4, ease: 'expo.inOut' } })
+      .to(icon, { y: -60 }, 0)
+      .to(arrow, { y: 0 }, 0);
+    link.addEventListener('mouseenter', () => hover.play());
+    link.addEventListener('mouseleave', () => hover.reverse());
+    link.addEventListener('focus', () => hover.play());
+    link.addEventListener('blur', () => hover.reverse());
+  });
+</script>

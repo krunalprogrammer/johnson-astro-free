@@ -1,0 +1,21 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { site, socialLinks } from '../data/site.js';
+---
+
+<div class="footer-contact-details-wrapper">
+  <a href={`mailto:${site.email}`} class="website-link-wrapper w-inline-block">
+    <span>{site.email}</span><img src="/images/Black-CTA-Arrow.svg" alt="" class="website-link-arrow" width="10" height="10" />
+  </a>
+  <div class="social-link-blocks-wrapper">
+    {
+      socialLinks.map((link) => (
+        <a href={link.href} class="social-link-block w-inline-block" aria-label={link.label} target="_blank" rel="noopener">
+          <span class="social-link-embed w-embed" aria-hidden="true">
+            <SocialIcon name={link.icon} />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</div>

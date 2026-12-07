@@ -1,0 +1,68 @@
+---
+import WorkCard from './WorkCard.astro';
+import ArrowLink from './ArrowLink.astro';
+
+const { projects, heading = 'Selected work..', headingTag = 'h2', moreLink } = Astro.props;
+const Heading = headingTag;
+---
+
+<section class="work-section" data-work-section>
+  <div id="work" class="anchor-div"></div>
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="work-blocks-wrapper">
+      <div class="work-block-heading-wrapper">
+        <Heading class="h2">{heading}</Heading>
+      </div>
+      <div class="work-blocks-list-wrapper">
+        <div role="list" class="work-blocks-list">
+          {projects.map((project) => <WorkCard project={project} headingLevel={headingTag === 'h1' ? 'h2' : 'h3'} />)}
+        </div>
+      </div>
+      {
+        moreLink && (
+          <div class="work-link">
+            <ArrowLink href={moreLink.href} label={moreLink.label} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // "Change Background Color" — while the section scrolls through the viewport
+  // its background drifts through the project accent colours.
+  document.querySelectorAll('[data-work-section]').forEach((section) => {
+    gsap
+      .timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+      })
+      .fromTo(section, { backgroundColor: '#d6f0ff' }, { backgroundColor: '#bbdaff', duration: 35 })
+      .to(section, { backgroundColor: '#ccffda', duration: 15 })
+      .to(section, { backgroundColor: '#ffebcc', duration: 20 })
+      .to(section, { backgroundColor: '#f3d0d0', duration: 15 })
+      .to({}, { duration: 15 });
+  });
+
+  // "Work Block Hover" — image zooms to 1.2 and the "Discover" line stretches.
+  document.querySelectorAll('[data-work-block]').forEach((block) => {
+    const image = block.querySelector('.work-block-image');
+    const line = block.querySelector('.link-line');
+    const hover = gsap
+      .timeline({ paused: true, defaults: { duration: 0.5, ease: 'power1.inOut' } })
+      .to(image, { scale: 1.2 }, 0)
+      .to(line, { width: 50 }, 0);
+    block.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('mouseenter', () => hover.play());
+      link.addEventListener('mouseleave', () => hover.reverse());
+      link.addEventListener('focus', () => hover.play());
+      link.addEventListener('blur', () => hover.reverse());
+    });
+  });
+</script>

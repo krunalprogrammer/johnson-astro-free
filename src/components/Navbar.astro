@@ -1,0 +1,240 @@
+---
+import { navLinks } from '../data/site.js';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href) => href === path;
+---
+
+<div role="banner" class="navbar w-nav" data-collapse="medium">
+  <div class="fixed-nav-menu-container" id="site-menu" aria-hidden="true" data-menu-overlay>
+    <button type="button" class="menu-toggle close" aria-label="Close menu" data-menu-close>
+      <span class="menu-lines" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.05929 5.93367L12.009 0.983887L13.4232 2.3981L8.47349 7.34787L13.4232 12.2976L12.009 13.7118L7.05929 8.76207L2.10952 13.7118L0.695312 12.2976L5.64509 7.34787L0.695312 2.3981L2.10952 0.983887L7.05929 5.93367Z" fill="currentColor"></path>
+        </svg>
+      </span>
+      <span class="border-circle"></span>
+      <span class="fill-circle"></span>
+    </button>
+    <div class="fixed-nav-menu-wrapper">
+      <nav class="fixed-nav-menu" aria-label="Menu">
+        <div class="nav-links">
+          {
+            navLinks.map((link) => (
+              <a href={link.href} class="nav-menu-link" aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+      <div class="nav-bg"></div>
+    </div>
+  </div>
+  <div class="nav-container">
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false" data-menu-open>
+      <span class="menu-lines" aria-hidden="true">
+        <svg width="22" height="10" viewBox="0 0 22 10" xmlns="http://www.w3.org/2000/svg">
+          <rect width="22" height="1.53841" rx="0.769206" fill="currentColor"></rect>
+          <rect y="8.46155" width="15.7143" height="1.53841" rx="0.769206" fill="currentColor"></rect>
+        </svg>
+      </span>
+      <span class="fill-circle"></span>
+      <span class="border-circle"></span>
+    </button>
+    <a href="/" class="brand w-nav-brand" aria-label="Home" aria-current={path === '/' ? 'page' : undefined}>
+      <img src="/images/Logo.svg" alt="Johnson" class="logo" width="71" height="37" />
+    </a>
+    <nav class="nav-menu-container w-nav-menu" aria-label="Main">
+      <div class="nav-links-wrapper">
+        {
+          navLinks
+            .filter((link) => !link.mobileOnly)
+            .map((link) => (
+              <a href={link.href} class="nav-link w-inline-block" aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                <span class="nav-link-text">{link.label}</span>
+                <span class="nav-dot"></span>
+              </a>
+            ))
+        }
+      </div>
+    </nav>
+  </div>
+</div>
+
+<style is:global>
+  /* The original used <div>s for the toggles; these are real <button>s now. */
+  .menu-toggle {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+  }
+  .nav-link-text,
+  .nav-dot {
+    display: block;
+  }
+  .nav-dot {
+    opacity: 0;
+  }
+  .menu-toggle:focus-visible,
+  .nav-link:focus-visible,
+  .nav-menu-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+  const overlay = document.querySelector('[data-menu-overlay]');
+  const openBtn = document.querySelector('[data-menu-open]');
+  const closeBtn = document.querySelector('[data-menu-close]');
+  const wrapper = overlay.querySelector('.fixed-nav-menu-wrapper');
+  const menu = overlay.querySelector('.fixed-nav-menu');
+  const navBg = overlay.querySelector('.nav-bg');
+  const linksWrapper = document.querySelector('.nav-links-wrapper');
+  let isOpen = false;
+
+  // "Open Nav Menu" — backdrop fades in, white blob grows in from the right,
+  // then the links slide in 300ms later (500ms, expo.inOut).
+  function openMenu() {
+    if (isOpen) return;
+    isOpen = true;
+    gsap.killTweensOf([overlay, wrapper, menu, navBg]);
+    gsap.set(overlay, { display: 'flex', opacity: 0 });
+    gsap.set(wrapper, { x: '500vh' });
+    gsap.set(navBg, { x: '100vw', scale: 0 });
+    gsap.set(menu, { x: '100vw' });
+    gsap
+      .timeline({ defaults: { duration: 0.5, ease: 'expo.inOut' } })
+      .to(overlay, { opacity: 1 }, 0)
+      .to(wrapper, { x: 0 }, 0)
+      .to(navBg, { x: 0, scale: 2 }, 0)
+      .to(menu, { x: 0 }, 0.3);
+    overlay.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  // "Close Nav Menu" — reverse, staggered so the blob trails the links.
+  function closeMenu() {
+    if (!isOpen) return;
+    isOpen = false;
+    gsap
+      .timeline({
+        defaults: { ease: 'expo.inOut' },
+        onComplete: () => gsap.set(overlay, { display: 'none' }),
+      })
+      .to(menu, { x: '100vw', duration: 0.5 }, 0)
+      .to(wrapper, { x: '500vh', duration: 0.7 }, 0.2)
+      .to(overlay, { opacity: 0, duration: 0.7 }, 0.2)
+      .to(navBg, { x: '100vw', scale: 0, duration: 1 }, 0.3);
+    overlay.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  // Clicking the dimmed backdrop (outside the white panel) closes too.
+  overlay.addEventListener('click', (event) => {
+    if (!wrapper.contains(event.target) && !closeBtn.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  // "Menu Btn Hover" — dark fill rises from below and doubles in size.
+  document.querySelectorAll('.menu-toggle').forEach((toggle) => {
+    const fill = toggle.querySelector('.fill-circle');
+    toggle.addEventListener('mouseenter', () =>
+      gsap.to(fill, { y: 0, scale: 2, duration: 0.3, ease: 'power1.inOut' })
+    );
+    toggle.addEventListener('mouseleave', () =>
+      gsap.to(fill, { y: 50, scale: 1, duration: 0.3, ease: 'power1.inOut' })
+    );
+  });
+
+  // Nav links: magnetic text/dot following the cursor, dot fades in on hover.
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    const text = link.querySelector('.nav-link-text');
+    const dot = link.querySelector('.nav-dot');
+    const textX = gsap.quickTo(text, 'x', { duration: 0.5, ease: 'power2.out' });
+    const textY = gsap.quickTo(text, 'y', { duration: 0.5, ease: 'power2.out' });
+    const dotX = gsap.quickTo(dot, 'x', { duration: 0.5, ease: 'power2.out' });
+    const dotY = gsap.quickTo(dot, 'y', { duration: 0.5, ease: 'power2.out' });
+
+    link.addEventListener('mousemove', (event) => {
+      const rect = link.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      textX(px * 20);
+      textY(py * 20);
+      dotX(px * 10);
+      dotY(py * 10);
+    });
+    link.addEventListener('mouseenter', () => gsap.to(dot, { opacity: 1, duration: 0.2 }));
+    link.addEventListener('mouseleave', () => {
+      gsap.to(dot, { opacity: 0, duration: 0.2, ease: 'power1.inOut' });
+      textX(0);
+      textY(0);
+      dotX(0);
+      dotY(0);
+    });
+  });
+
+  // "Show Menu Btn" (desktop only): as soon as the page scrolls, the inline
+  // links shrink away and the round menu button pops in. Played as a timed
+  // tween once past the threshold (a scrub over a few pixels snaps).
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 992px)', () => {
+    gsap.set(openBtn, { opacity: 0, scale: 0 });
+    const tl = gsap
+      .timeline({ paused: true, defaults: { duration: 0.4, ease: 'power2.inOut' } })
+      .to(linksWrapper, { opacity: 0, scale: 0.6 }, 0)
+      .to(openBtn, { opacity: 1, scale: 1, ease: 'back.out(1.6)' }, 0.15);
+    ScrollTrigger.create({
+      start: 20,
+      end: 'max',
+      onToggle: (self) => {
+        if (self.isActive) tl.play();
+        else tl.reverse();
+        // Keep hidden links out of the tab order once they have shrunk away.
+        linksWrapper.toggleAttribute('inert', self.isActive);
+      },
+    });
+    if (window.scrollY > 20) {
+      tl.progress(1);
+      linksWrapper.setAttribute('inert', '');
+    }
+    return () => linksWrapper.removeAttribute('inert');
+  });
+
+  // Same-page hash links (e.g. "Work" on the home page): eased scroll instead
+  // of the instant anchor jump. Closes the mobile menu first if it is open.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const url = new URL(link.href, location.href);
+      if (url.pathname !== location.pathname || !url.hash) return;
+      const target = document.querySelector(url.hash);
+      if (!target) return;
+      event.preventDefault();
+      closeMenu();
+      gsap.to(window, {
+        scrollTo: { y: target, autoKill: true },
+        duration: reduceMotion.matches ? 0 : 1.2,
+        ease: 'power3.inOut',
+      });
+      history.pushState(null, '', url.hash);
+    });
+  });
+</script>

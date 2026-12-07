@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+
+const { project } = Astro.props;
+const { title, role, category, year, mainImage, overview, liveUrl, accent } = project.data;
+const details = [
+  ['Role', role],
+  ['TYPE', category],
+  ['YEAR', year],
+];
+---
+
+<section class="work-hero-section" style={`background-color:${accent}`}>
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="work-container">
+      <div class="work-heading-wrapper">
+        <h1 class="work-title">{title}</h1>
+      </div>
+      <div class="work-details-wrapper">
+        {
+          details.map(([label, value]) => (
+            <div class="work-details-block">
+              <div class="work-details-block-title">{label}</div>
+              <div class="divider" />
+              <div class="paragraph-small">{value}</div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="project-image-wrapper">
+        <Image
+          src={mainImage}
+          alt=""
+          class="project-image"
+          widths={[500, 800, 1080, 1600, 2320]}
+          sizes="(max-width: 479px) 100vw, (max-width: 767px) 88vw, 94vw"
+          loading="eager"
+        />
+        <a href={liveUrl} class="project-live-link-wrapper w-inline-block" target="_blank" rel="noopener" data-live-link>
+          <div class="live-link-label">Live Site</div>
+          <img src="/images/Link-arrow.svg" alt="" class="live-link-icon" width="7" height="8" />
+          <div class="project-link-orange-bg"></div>
+          <div class="project-link-bg"></div>
+        </a>
+      </div>
+      <div class="overview-wrapper">
+        <h2 class="h5">Overview</h2>
+        <div class="overview-para-wrappper">
+          <p class="paragraph">{overview}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Project Link Hover" — magnetic round button (±10px, label/icon ±5px)
+  // with an orange fill that rises up through it on hover.
+  document.querySelectorAll('[data-live-link]').forEach((link) => {
+    const parts = [link.querySelector('.live-link-label'), link.querySelector('.live-link-icon')];
+    const fill = link.querySelector('.project-link-orange-bg');
+    const opts = { duration: 0.5, ease: 'power2.out' };
+    const linkX = gsap.quickTo(link, 'x', opts);
+    const linkY = gsap.quickTo(link, 'y', opts);
+    const partsX = gsap.quickTo(parts, 'x', opts);
+    const partsY = gsap.quickTo(parts, 'y', opts);
+
+    link.addEventListener('mousemove', (event) => {
+      const rect = link.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      linkX(px * 20);
+      linkY(py * 20);
+      partsX(px * 10);
+      partsY(py * 10);
+    });
+    link.addEventListener('mouseenter', () => gsap.to(fill, { yPercent: -100, duration: 0.3, ease: 'power1.inOut' }));
+    link.addEventListener('mouseleave', () => {
+      gsap.to(fill, { yPercent: 0, duration: 0.3, ease: 'power1.inOut' });
+      linkX(0);
+      linkY(0);
+      partsX(0);
+      partsY(0);
+    });
+  });
+</script>

@@ -1,0 +1,61 @@
+---
+import { site } from '../data/site.js';
+
+const words = ['Websites', 'Interaction', 'Visuals'];
+---
+
+<section class="about-hero-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="about-hero-container">
+      <div class="about-hero-text-wrapper">
+        <div class="h4">Hello, I’m {site.author} <span class="about-hero-heading-span"> — I love to design</span></div>
+        <h1 class="about-heading-wrapper">
+          <span class="visually-hidden">Beautiful {words.join(', ')}</span>
+          <span class="about-heading" aria-hidden="true">
+            <span class="display">B</span><img src="/images/hero-icon.svg" alt="" class="about-hero-icon" width="82" height="81" /><span class="display">autiful</span>
+          </span>
+          <span class="animating-word-wrapper" aria-hidden="true">
+            <span class="animating-word" data-looped-words>
+              {words.map((word) => <span class="display">{word}</span>)}
+              <span class="display">{words[0]}</span>
+            </span>
+          </span>
+        </h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .about-heading-wrapper {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .about-heading {
+    display: block;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // "Rotate icon" — the asterisk in "Beautiful" spins once every 8s.
+    gsap.to('.about-hero-icon', { rotation: 360, duration: 8, ease: 'none', repeat: -1 });
+
+    // "Looped words" — hold 1s, slide up one word (1s, easeInOut), three times,
+    // then snap back (the 4th word repeats the 1st, so the reset is invisible).
+    // Step = one word's line height (the original hard-coded 180px / 112px / 20vw per breakpoint).
+    const list = document.querySelector('[data-looped-words]');
+    if (list) {
+      const step = () => list.firstElementChild.getBoundingClientRect().height;
+      const tl = gsap.timeline({ repeat: -1 });
+      [1, 2, 3].forEach((n) => {
+        tl.to(list, { y: () => -step() * n, duration: 1, delay: 1, ease: 'power1.inOut' });
+      });
+      tl.set(list, { y: 0 });
+      window.addEventListener('resize', () => tl.invalidate());
+    }
+  }
+</script>
